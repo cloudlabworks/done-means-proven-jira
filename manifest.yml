@@ -3,8 +3,9 @@ modules:
     - key: done-means-proven-validator
       name: Done means proven
       description: >-
-        Refuses the transition unless the work item carries receipts that pass when they are
-        re-run: a URL that answers as stated, a merged pull request, a commit on the branch.
+        Refuses the transition unless the work item carries receipts that pass
+        when they are re-run: a URL that answers as stated, a merged pull
+        request, a commit on the branch.
       function: validate
       projectTypes:
         - company-managed
@@ -13,7 +14,8 @@ modules:
   rovo:agent:
     - key: receipt-agent
       name: Receipt Checker
-      description: Drafts receipts for a work item and explains why a "done" claim is not proven yet.
+      description: Drafts receipts for a work item and explains why a "done" claim is
+        not proven yet.
       prompt: resource:agent-resource;prompts/receipt-agent.txt
       conversationStarters:
         - Is this work item proven done?
@@ -29,8 +31,9 @@ modules:
       function: check-receipts-fn
       actionVerb: GET
       description: >-
-        Re-runs every receipt written on a Jira work item and returns PROVEN or UNPROVEN with
-        one result line per receipt. Use it whenever someone asks whether work is done or proven.
+        Re-runs every receipt written on a Jira work item and returns PROVEN or
+        UNPROVEN with one result line per receipt. Use it whenever someone asks
+        whether work is done or proven.
       inputs:
         issueKey:
           title: Work item key
@@ -42,14 +45,15 @@ modules:
       function: draft-receipts-fn
       actionVerb: GET
       description: >-
-        Reads the links in a Jira work item and returns candidate receipt lines for a person to
-        review. It checks nothing and changes nothing.
+        Reads the links in a Jira work item and returns candidate receipt lines
+        for a person to review. It checks nothing and changes nothing.
       inputs:
         issueKey:
           title: Work item key
           type: string
           required: true
-          description: The key of the Jira work item to draft receipts for, for example OPS-12
+          description: The key of the Jira work item to draft receipts for, for example
+            OPS-12
 
   function:
     - key: validate
@@ -76,7 +80,6 @@ permissions:
         - address: "*"
 
 app:
-  # Replaced by `forge register` under Alex's Atlassian account.
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/e2584981-aa00-462b-9d07-36ce369479d0
   runtime:
     name: nodejs24.x
