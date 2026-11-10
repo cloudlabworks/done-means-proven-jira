@@ -1,0 +1,15 @@
+{
+  "name": "done-means-proven-jira",
+  "version": "0.1.0",
+  "description": "Forge app: a Jira work item moves to Done only when its receipts pass on re-run.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "@forge/api": "^8.5.0"
+  }
+}

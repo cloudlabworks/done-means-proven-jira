@@ -1,0 +1,82 @@
+modules:
+  jira:workflowValidator:
+    - key: done-means-proven-validator
+      name: Done means proven
+      description: >-
+        Refuses the transition unless the work item carries receipts that pass when they are
+        re-run: a URL that answers as stated, a merged pull request, a commit on the branch.
+      function: validate
+      projectTypes:
+        - company-managed
+        - team-managed
+
+  rovo:agent:
+    - key: receipt-agent
+      name: Receipt Checker
+      description: Drafts receipts for a work item and explains why a "done" claim is not proven yet.
+      prompt: resource:agent-resource;prompts/receipt-agent.txt
+      conversationStarters:
+        - Is this work item proven done?
+        - Draft receipts for this work item
+        - Explain why the transition to Done was refused
+      actions:
+        - check-receipts
+        - draft-receipts
+
+  action:
+    - key: check-receipts
+      name: Check receipts
+      function: check-receipts-fn
+      actionVerb: GET
+      description: >-
+        Re-runs every receipt written on a Jira work item and returns PROVEN or UNPROVEN with
+        one result line per receipt. Use it whenever someone asks whether work is done or proven.
+      inputs:
+        issueKey:
+          title: Work item key
+          type: string
+          required: true
+          description: The key of the Jira work item to check, for example OPS-12
+    - key: draft-receipts
+      name: Draft receipts
+      function: draft-receipts-fn
+      actionVerb: GET
+      description: >-
+        Reads the links in a Jira work item and returns candidate receipt lines for a person to
+        review. It checks nothing and changes nothing.
+      inputs:
+        issueKey:
+          title: Work item key
+          type: string
+          required: true
+          description: The key of the Jira work item to draft receipts for, for example OPS-12
+
+  function:
+    - key: validate
+      handler: index.validate
+    - key: check-receipts-fn
+      handler: index.checkReceipts
+    - key: draft-receipts-fn
+      handler: index.draftReceipts
+
+resources:
+  - key: agent-resource
+    path: resources/agent
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+  external:
+    fetch:
+      backend:
+        - address: api.github.com
+        - address: api.bitbucket.org
+        # http: receipts point at the customer's own services, which are not known in advance.
+        - address: "*"
+
+app:
+  # Replaced by `forge register` under Alex's Atlassian account.
+  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  runtime:
+    name: nodejs24.x
