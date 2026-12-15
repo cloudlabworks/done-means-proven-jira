@@ -13,7 +13,7 @@ FAIL  [2] pr:https://github.com/acme/api/pull/42 | base=main -- pull request is 
 -> UNPROVEN: 1 of 2 receipts failed. The transition is refused.
 ```
 
-Status: **scaffold, not deployed.** The verifier and its tests run locally. The app has not been registered, deployed or installed on any Atlassian site yet (see `docs/ALEX-SETUP.md`).
+Status: **deployed to the Forge development environment and installed on a developer site.** The validator refuses a Done transition without passing receipts and allows one with them. Not deployed to production yet, so there is no public installation link yet.
 
 ## What is in the app
 
@@ -52,7 +52,7 @@ Verdict rules:
 - `page:` is implemented in the verifier but not wired to Confluence in the Forge handler yet.
 - `http:` receipts need the wildcard egress permission in `manifest.yml`, because the customer's URLs are not known in advance. Private addresses and non-public host names are refused in code.
 - No configuration screen yet. `minInstruments` is read from the validator configuration when one exists.
-- `forge lint` needs a login. On 2026-11-09 the manifest was validated against the JSON schema shipped in `@forge/cli` 15.1.0 instead.
+- `forge lint` reports 0 errors and 1 warning: the wildcard egress above. Narrowing it needs customer-managed egress (`permissions.external.configurable.enabled`), which needs a configuration screen for admins to approve hosts and cannot be turned off again once deployed to production. It is planned together with the configuration screen.
 
 ## Develop
 
