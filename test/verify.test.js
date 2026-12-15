@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { verifyReceipts, errorMessage } from '../src/verifier/verify.js';
+import { verifyReceipts, errorMessage, formatMarkdownLine } from '../src/verifier/verify.js';
 import { suggestReceipts } from '../src/verifier/suggest.js';
 import { redact } from '../src/verifier/redact.js';
 
@@ -170,4 +170,13 @@ test('suggestReceipts drafts pr: and http: lines and skips private hosts and dup
     'pr:https://github.com/o/r/pull/7',
     'http:https://svc.example.com/health | status=200',
   ]);
+});
+
+test('Rovo lines put the spec and instrument in code spans and stay redacted', async () => {
+  const url = 'https://user:hunter2@svc.example.com/health';
+  const out = await verifyReceipts([`http:${url}`], { fetch: fakeFetch({ [url]: { status: 200 } }) });
+  const line = formatMarkdownLine(out.results[0]);
+  assert.match(line, /^PASS \[1\] `http:https:\/\/[^`]+` -- .* \(via `http:svc\.example\.com`\)$/);
+  assert.ok(!line.includes('hunter2'));
+  assert.equal(formatMarkdownLine({ state: 'FAIL', n: 2, spec: 'said:x` [y](z)', detail: 'd' }), "FAIL [2] `said:x' [y](z)` -- d");
 });

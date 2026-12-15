@@ -1,6 +1,6 @@
 import api, { route, fetch } from '@forge/api';
 import { adfToText, extractReceipts } from './verifier/parse.js';
-import { verifyReceipts, errorMessage } from './verifier/verify.js';
+import { verifyReceipts, errorMessage, formatMarkdownLine } from './verifier/verify.js';
 import { suggestReceipts } from './verifier/suggest.js';
 
 const PROPERTY_KEY = 'done-means-proven';
@@ -76,7 +76,7 @@ export async function checkReceipts(payload) {
   const issueKey = issueKeyFrom(payload);
   if (!issueKey) return { error: 'No work item key was given.' };
   const outcome = await verifyReceipts(extractReceipts(await workItemText(issueKey)), deps);
-  return { issueKey, verdict: outcome.verdict, reason: outcome.reason, lines: outcome.lines };
+  return { issueKey, verdict: outcome.verdict, reason: outcome.reason, lines: outcome.results.map(formatMarkdownLine) };
 }
 
 // Rovo action: draft receipts from the links already in a work item. Drafts are not evidence.

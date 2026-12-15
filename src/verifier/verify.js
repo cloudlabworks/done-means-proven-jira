@@ -73,6 +73,15 @@ export function formatLine(r) {
   return redact(`${r.state.padEnd(5)} [${r.n}] ${r.spec} -- ${r.detail}${via}`);
 }
 
+// Markdown for the Rovo chat. Specs and instrument labels go in code spans so the chat does
+// not autolink text such as "http:svc.example.com" into a broken URL. Backticks inside a
+// value are replaced, so a work item cannot close the span early.
+export function formatMarkdownLine(r) {
+  const code = (v) => '`' + redact(String(v)).replace(/`/g, "'") + '`';
+  const via = r.instrument ? ` (via ${code(r.instrument)})` : '';
+  return `${r.state} [${r.n}] ${code(r.spec)} -- ${redact(r.detail)}${via}`;
+}
+
 // Text for the transition error dialog. Jira shows it as one block, so keep it short.
 export function errorMessage(outcome, limit = 3) {
   const culprits = outcome.results.filter((r) => r.state === 'FAIL').slice(0, limit).map(formatLine);
