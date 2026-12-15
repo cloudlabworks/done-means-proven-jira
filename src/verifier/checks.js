@@ -46,7 +46,7 @@ async function readLimited(response) {
 
 export async function checkHttp(receipt, deps) {
   const { url, error } = publicUrl(receipt.target);
-  const instrument = receipt.options.via ?? (url ? `http:${url.hostname}` : 'http');
+  const instrument = receipt.options.via ?? (url ? `GET ${url.hostname}` : 'GET');
   if (error) return { pass: false, detail: error, instrument };
 
   const wanted = receipt.options.status

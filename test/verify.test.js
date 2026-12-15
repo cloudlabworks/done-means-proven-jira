@@ -29,7 +29,7 @@ test('PROVEN: one behaviour receipt passes', async () => {
   const fetch = fakeFetch({ [HEALTH]: { status: 200, body: 'ok 2.1.0' } });
   const out = await verifyReceipts([`http:${HEALTH} | status=200 | contains=2.1.0`], { fetch });
   assert.equal(out.verdict, 'PROVEN');
-  assert.match(out.lines[0], /^PASS  \[1\] .* -- HTTP 200, body contains the expected text \(via http:svc\.example\.com\)$/);
+  assert.match(out.lines[0], /^PASS  \[1\] .* -- HTTP 200, body contains the expected text \(via GET svc\.example\.com\)$/);
 });
 
 test('UNPROVEN: no receipts', async () => {
@@ -176,7 +176,7 @@ test('Rovo lines put the spec and instrument in code spans and stay redacted', a
   const url = 'https://user:hunter2@svc.example.com/health';
   const out = await verifyReceipts([`http:${url}`], { fetch: fakeFetch({ [url]: { status: 200 } }) });
   const line = formatMarkdownLine(out.results[0]);
-  assert.match(line, /^PASS \[1\] `http:https:\/\/[^`]+` -- .* \(via `http:svc\.example\.com`\)$/);
+  assert.match(line, /^PASS \[1\] `HTTP https:\/\/[^`]+` -- .* \(via `GET svc\.example\.com`\)$/);
   assert.ok(!line.includes('hunter2'));
   assert.equal(formatMarkdownLine({ state: 'FAIL', n: 2, spec: 'said:x` [y](z)', detail: 'd' }), "FAIL [2] `said:x' [y](z)` -- d");
 });

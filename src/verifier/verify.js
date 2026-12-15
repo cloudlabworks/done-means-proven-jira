@@ -79,7 +79,10 @@ export function formatLine(r) {
 export function formatMarkdownLine(r) {
   const code = (v) => '`' + redact(String(v)).replace(/`/g, "'") + '`';
   const via = r.instrument ? ` (via ${code(r.instrument)})` : '';
-  return `${r.state} [${r.n}] ${code(r.spec)} -- ${redact(r.detail)}${via}`;
+  // Rovo's model "repairs" a double scheme like http:https://x into a broken
+  // link, so the Rovo line spells the receipt kind as a word instead.
+  const spec = String(r.spec).replace(/^([a-z]+):(?=[a-z]+:\/\/)/i, (_, k) => `${k.toUpperCase()} `);
+  return `${r.state} [${r.n}] ${code(spec)} -- ${redact(r.detail)}${via}`;
 }
 
 // Text for the transition error dialog. Jira shows it as one block, so keep it short.

@@ -8,7 +8,7 @@ receipt: `pr:https://github.com/acme/api/pull/42 | base=main`
 ```
 
 ```
-PASS  [1] http:https://staging.example.com/version | status=200 | contains=2.1.0 -- HTTP 200, body contains the expected text (via http:staging.example.com)
+PASS  [1] http:https://staging.example.com/version | status=200 | contains=2.1.0 -- HTTP 200, body contains the expected text (via GET staging.example.com)
 FAIL  [2] pr:https://github.com/acme/api/pull/42 | base=main -- pull request is open, not merged (via github)
 -> UNPROVEN: 1 of 2 receipts failed. The transition is refused.
 ```
