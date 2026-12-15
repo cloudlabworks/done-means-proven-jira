@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { verifyReceipts, errorMessage, formatMarkdownLine } from '../src/verifier/verify.js';
-import { suggestReceipts } from '../src/verifier/suggest.js';
+import { suggestReceipts, claimLines } from '../src/verifier/suggest.js';
 import { redact } from '../src/verifier/redact.js';
 
 // A fetch stand-in: routes is { url: { status, body, json } | Error | function }.
@@ -179,4 +179,9 @@ test('Rovo lines put the spec and instrument in code spans and stay redacted', a
   assert.match(line, /^PASS \[1\] `HTTP https:\/\/[^`]+` -- .* \(via `GET svc\.example\.com`\)$/);
   assert.ok(!line.includes('hunter2'));
   assert.equal(formatMarkdownLine({ state: 'FAIL', n: 2, spec: 'said:x` [y](z)', detail: 'd' }), "FAIL [2] `said:x' [y](z)` -- d");
+});
+
+test('claimLines returns the work item sentences without receipt lines', () => {
+  const text = 'The banner shows version 2.1.0.\n\nReceipt: http:https://x.example.com | status=200\nreceipt: `said:ok`\n  Rollout done.  ';
+  assert.deepEqual(claimLines(text), ['The banner shows version 2.1.0.', 'Rollout done.']);
 });

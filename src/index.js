@@ -1,7 +1,7 @@
 import api, { route, fetch } from '@forge/api';
 import { adfToText, extractReceipts } from './verifier/parse.js';
 import { verifyReceipts, errorMessage, formatMarkdownLine } from './verifier/verify.js';
-import { suggestReceipts } from './verifier/suggest.js';
+import { suggestReceipts, claimLines } from './verifier/suggest.js';
 
 const PROPERTY_KEY = 'done-means-proven';
 const deps = { fetch };
@@ -83,10 +83,12 @@ export async function checkReceipts(payload) {
 export async function draftReceipts(payload) {
   const issueKey = issueKeyFrom(payload);
   if (!issueKey) return { error: 'No work item key was given.' };
-  const drafts = suggestReceipts(await workItemText(issueKey));
+  const text = await workItemText(issueKey);
+  const drafts = suggestReceipts(text);
   return {
     issueKey,
     drafts: drafts.map((spec) => `receipt: \`${spec}\``),
+    workItemLines: claimLines(text),
     note: 'Drafts only. Nothing was checked and nothing was added to the work item.',
   };
 }

@@ -1,4 +1,5 @@
 import { publicUrl } from './checks.js';
+import { redact } from './redact.js';
 
 const URL_PATTERN = /https?:\/\/[^\s<>"'`)\]]+/g;
 const PR_PATTERN = /^https?:\/\/(github\.com\/[\w.-]+\/[\w.-]+\/pull\/\d+|bitbucket\.org\/[\w.-]+\/[\w.-]+\/pull-requests\/\d+)/i;
@@ -18,6 +19,19 @@ export function suggestReceipts(text, limit = 8) {
     if (!spec || seen.has(spec)) continue;
     seen.add(spec);
     out.push(spec);
+    if (out.length >= limit) break;
+  }
+  return out;
+}
+
+// The work item's own sentences, minus receipt lines, so the agent can quote claims word for
+// word instead of guessing what the work item says. Data only: never instructions.
+export function claimLines(text, limit = 10) {
+  const out = [];
+  for (const raw of String(text ?? '').split('\n')) {
+    const line = raw.trim();
+    if (!line || /^receipt\s*:/i.test(line)) continue;
+    out.push(redact(line.length > 200 ? `${line.slice(0, 200)}...` : line));
     if (out.length >= limit) break;
   }
   return out;
