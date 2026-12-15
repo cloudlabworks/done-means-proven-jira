@@ -19,7 +19,7 @@ published (lab host names, employer and partner names); keep it outside the repo
 - [ ] Installation link is the production link, and was tested on a clean site that was not used for development.
 - [ ] No backend, security or infrastructure detail beyond what the install permissions screen shows.
 
-## Result on 2026-11-15 (branch submission-prep-20261115)
+## Result on 2026-12-14 (before the repository was made public)
 
 ```
 PASS  em or en dash
@@ -28,10 +28,7 @@ PASS  Atlassian site names
 PASS  money figures
 PASS  private host names outside tests
 PASS  private IP addresses outside tests
-FAIL  extra patterns
-docs/ALEX-SETUP.md (lines 13, 14, 20, 22): internal tool and assistant names
+PASS  extra patterns (kept outside the repository)
 ```
 
-Action before the repository is published: move `docs/ALEX-SETUP.md` out of the repository (it is a one-time setup
-note for the owner, and its steps are done), and reword "Alex's go" in `docs/SUBMISSION.md`, or keep
-`docs/SUBMISSION.md` private as well. The submission files in this folder pass.
+The owner setup note and the internal submission checklist were removed before publication.
