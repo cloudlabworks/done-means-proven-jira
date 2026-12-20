@@ -1,0 +1,16 @@
+{
+  "name": "done-means-proven",
+  "version": "0.1.0",
+  "description": "Dependency-free receipt verification library and offline CLI",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "exports": "./index.js",
+  "bin": { "done-means-proven": "./bin/verify-receipts.js" },
+  "files": ["index.js", "checks.js", "offline.js", "parse.js", "redact.js", "verify.js", "bin/verify-receipts.js", "demo/"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cloudlabworks/done-means-proven-jira.git",
+    "directory": "src/receipt-verifier"
+  }
+}

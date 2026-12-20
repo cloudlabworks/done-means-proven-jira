@@ -1,6 +1,7 @@
 import api, { route, fetch } from '@forge/api';
-import { adfToText, extractReceipts } from './verifier/parse.js';
-import { verifyReceipts, errorMessage, formatMarkdownLine } from './verifier/verify.js';
+import { extractReceipts, verifyReceipts } from './receipt-verifier/index.js';
+import { adfToText } from './receipt-verifier/parse.js';
+import { errorMessage, formatMarkdownLine } from './receipt-verifier/verify.js';
 import { suggestReceipts, claimLines } from './verifier/suggest.js';
 
 const PROPERTY_KEY = 'done-means-proven';

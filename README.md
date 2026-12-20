@@ -15,6 +15,14 @@ FAIL  [2] pr:https://github.com/acme/api/pull/42 | base=main -- pull request is 
 
 Status: **deployed to the Forge development environment and installed on a developer site.** The validator refuses a Done transition without passing receipts and allows one with them. Not deployed to production yet, so there is no public installation link yet.
 
+## Standalone verifier
+
+The [Node library and CLI](src/receipt-verifier/README.md) install from a local
+package tarball with no Forge dependencies or Atlassian account. Jira is the
+first adapter; it calls the same library for its existing live receipt checks.
+The standalone CLI checks trusted observations offline against an explicit
+artifact, revision, and property; it does not change Jira transition semantics.
+
 ## What is in the app
 
 | Module | Key | What it does |
