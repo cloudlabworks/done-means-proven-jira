@@ -36,3 +36,18 @@ or a timeout is UNPROVEN even when the artifact ID is correct.
 Each adapter records the revision of the bytes it actually inspected. The
 requirement is set independently. The same `verifyOffline` call evaluates both;
 it does not trust a passing check unless artifact, revision, and property match.
+
+## Real clips with a trusted render manifest
+
+```sh
+node src/receipt-verifier/demo/workflows/render-manifest.js CLIP STILL EXPECTED_CLIP_SHA256 TRUSTED_MANIFEST_JSON
+```
+
+Supply the intended clip digest from an independent task or release record. The
+trusted render runner records `{"version":1,"inputSha256":"...","outputSha256":"..."}`
+using lowercase hex digests of the exact input supplied and the produced
+output. Keep it under the runner's control. An unsigned sidecar from an
+untrusted source proves nothing; this command does not authenticate it.
+Do not retrofit missing render-time digests. The command reports clip identity
+and lineage separately and never decides visual quality. Exit 0 means PROVEN,
+1 means UNPROVEN, and 2 means an input could not be processed.
