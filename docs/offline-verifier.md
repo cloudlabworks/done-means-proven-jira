@@ -51,3 +51,24 @@ untrusted source proves nothing; this command does not authenticate it.
 Do not retrofit missing render-time digests. The command reports clip identity
 and lineage separately and never decides visual quality. Exit 0 means PROVEN,
 1 means UNPROVEN, and 2 means an input could not be processed.
+
+## Read-only CI pilot: the actual npm tarball
+
+Run from the repo root with Node.js 22 or later:
+
+```sh
+node scripts/verify-package-receipt.mjs
+```
+
+GitHub's **Package receipt** workflow runs the same check. The package job
+does not need credentials, starts no service, and installs the local tarball
+offline with lifecycle scripts disabled. It checks the installed CLI on
+matching, wrong-target, and missing evidence. The planned revision comes from
+npm's build-time tarball digest; the observation comes from reading the tarball
+actually passed to the clean install. The verifier must accept the exact build
+and reject that passing receipt for different bytes under the same name.
+
+This checks artifact binding inside one trusted CI job. It does not authenticate
+an outside collector, attest a later deployment, or protect against a change to
+the workflow or verifier itself. Review changes to those files before trusting it
+as a release gate. The pilot does not publish or deploy anything.
