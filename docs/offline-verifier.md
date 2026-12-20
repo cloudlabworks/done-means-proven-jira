@@ -16,3 +16,23 @@ property IDs literally. A mismatched observation cannot earn credit. A matching
 failure, invalid row, or missing observation prevents a PROVEN verdict.
 The verifier does not authenticate or re-run the collector. Do not use agent-authored
 JSON as proof. This preview does not change the submitted Forge app.
+
+## Two workflows, one verifier
+
+```sh
+node src/receipt-verifier/demo/workflows/run.js
+```
+
+Six JSON lines: one matching check, one passing check on a stale revision, and
+one injected collector timeout for each workflow. A green check on stale bytes
+or a timeout is UNPROVEN even when the artifact ID is correct.
+
+- **Release:** read a synthetic payload and check its readiness marker. This
+  proves only the marker on the intended payload, not that a package installed.
+- **Animation:** read a synthetic frame sequence and compare its first frame to
+  the approved still. This is not video generation, a provenance attestation,
+  or a visual quality check. Human visual review remains separate.
+
+Each adapter records the revision of the bytes it actually inspected. The
+requirement is set independently. The same `verifyOffline` call evaluates both;
+it does not trust a passing check unless artifact, revision, and property match.

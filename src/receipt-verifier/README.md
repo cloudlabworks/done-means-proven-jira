@@ -41,3 +41,12 @@ For live legacy receipt strings, the package also exports `parseReceipt`,
 adapter must provide an appropriate fetch policy and any Confluence lookup.
 The Jira adapter continues to use that legacy interface; target-bound
 verification is an explicit, separate interface.
+
+### Two offline workflows
+
+The package includes a six-case release/animation example. From a checkout, run
+`node src/receipt-verifier/demo/workflows/run.js`. From a project with the package
+installed, run `node node_modules/done-means-proven/demo/workflows/run.js`.
+Both synthetic adapters send the same receipt shape to `verifyOffline`.
+Each demonstrates a match, a passing check on a stale revision, and an injected
+timeout. The animation example checks a toy frame sequence, not visual quality.
