@@ -10,6 +10,6 @@
     "test": "node --test test/"
   },
   "dependencies": {
-    "@forge/api": "^8.5.0"
+    "@forge/api": "^8.6.1"
   }
 }
